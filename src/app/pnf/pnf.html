@@ -1,0 +1,11 @@
+<div style="height: 100vh;" class="d-flex justify-content-center align-items-center flex-column">
+    <h1>404!</h1>
+    <img class="img-fluid" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtXg25NMq-e7nwxS5Hniei_B9TnbI9EH_j3yN-Bk8HDQ&s=10" alt="Page Not Found">
+    <h2 mt-4>Look Like You're Lost</h2>
+    <p>Page yor are looking is not Available</p>
+    @if(role=='admin'){
+        <a routerLink="/admin" class="btn btn-success my-3">Back to Home</a>
+    }@else {
+        <a routerLink="/" class="btn btn-success my-3">Back to Home</a>
+    }
+</div>

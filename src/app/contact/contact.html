@@ -1,0 +1,49 @@
+<app-header></app-header>
+<div class="container">
+    <div class="row bg-info text-light align-items-center text-center" style="height: 350px;">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-8">
+            <h1>Contact Us!</h1>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ex, eum beatae numquam ab voluptate ea quisquam quas unde atque dolor eius autem dolorum ipsam esse tenetur fuga mollitia! Laboriosam, magnam!</p>
+        </div>
+        <div class="col-lg-2"></div>
+    </div>
+    <div class="row my-5 align-items-center">
+        <div class="col-lg-1"></div>
+        <div class="col-lg-4">
+            <h1>Get In Touch</h1>
+            <p style="text-align: justify;">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Minima veritatis vitae omnis ullam reprehenderit sit possimus est nostrum ratione, eum distinctio, praesentium iure fuga consequuntur quos neque temporibus esse ad!</p>
+        </div>
+        <div class="col-lg-2"></div>
+        <div class="col-lg-4">
+            <form #feedbackForm="ngForm" (ngSubmit)="submitFeedback(feedbackForm)"  class="border shadow p-5 rounded">
+                <h3>Client Testimony</h3>
+                <div class="mb-3 mt-3">
+                    <input #username="ngModel" name="name" type="text" [(ngModel)] ="name" placeholder="Name" class="form-control" required pattern="[a-zA-Z ]*">
+                </div>
+                @if (username.invalid  && username.touched) {
+                    <div class="text-danger mb-3">*Invalid Name</div>
+                }
+                <div class="mb-3 ">
+                    <input #usermail="ngModel" name="email" type="text" [(ngModel)] ="email" placeholder="Email" class="form-control" required email>
+                </div>
+                 @if (usermail.invalid  && usermail.touched) {
+                    <div class="text-danger mb-3">*Invalid Email</div>
+                }
+                <div class="mb-3 ">
+                    <textarea #usermessage="ngModel" name="message" [(ngModel)] ="message" placeholder="Message" class="form-control" required=""></textarea>
+                </div>
+                @if (usermessage.invalid  && usermessage.touched) {
+                    <div class="text-danger mb-3">*Invalid Message</div>
+                }
+                <p class="mb-3 text-secondary">
+                    By submitting, you agree to the terms and conditions of our website. We may use your details on our site.
+                </p>
+                <div class="mb-3 float-end">
+                    <button [disabled]="feedbackForm.invalid" type="submit" class="btn btn-info">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

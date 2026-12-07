@@ -1,0 +1,42 @@
+<div class="container-fluid my-5">
+    <div class="row">
+        <div class="col-lg-2">
+            <app-admin-sidebar></app-admin-sidebar>
+        </div>
+        <div class="col-lg">
+            <h1>Recipe  List</h1>
+            <div class="d-flex justify-content-between" >
+                <span></span>
+                <a routerLink="/admin/recipes/add" class="btn btn-success">ADD RECIPE</a>
+            </div>
+            <table class="table my-5 table-stripped table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th> Image</th>
+                        <th>Cusine</th>
+                        <th>Actions</th>
+                        
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (recipe of allRecipes() ; track $index; let i=$index) {
+                        <tr>
+                            <td>{{i+1}}</td>
+                            <td>{{recipe.name}}</td>
+                            <td><img width="60px" [src]="recipe.image" alt="recipe"></td>
+                            <td>{{recipe.cuisine}}</td>
+                           <td>
+                             <div class="d-flex">
+                                <a routerLink="/admin/recipes/{{recipe._id}}" class="btn"><i class="fa-solid fa-edit"></i></a>
+                                <button (click)="removeRecipe(recipe._id)" class="btn text-danger ms-2"><i class="fa-solid fa-trash"></i></button>
+                             </div>
+                           </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

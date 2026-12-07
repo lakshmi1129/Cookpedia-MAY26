@@ -1,0 +1,61 @@
+import { Component, inject, signal } from '@angular/core';
+import { Header } from '../header/header';
+import { Footer } from '../footer/footer';
+import { Api } from '../services/api';
+import { SearchPipe } from '../pipes/search-pipe';
+import { FormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { Router } from '@angular/router';
+
+@Component({
+  imports: [Header,Footer,SearchPipe,FormsModule,NgxPaginationModule],
+  selector: 'app-recipes',
+  styleUrl: './recipes.css',
+  templateUrl: './recipes.html',
+})
+export class Recipes {
+  api = inject(Api)
+  allRecipes:any = signal([])
+  dummyAllRecipes:any[] = []
+  cuisineArray:any = signal([])
+  mealArray:any = signal([])
+  searchkey:string=""
+  p: number = 1;
+  router = inject(Router)
+
+  ngOnInit(){
+    this.getAllRecipes()
+  }
+
+  getAllRecipes(){
+    this.api.getAllRecipesAPI().subscribe((res:any)=>{
+      this.allRecipes.set(res)
+      this.dummyAllRecipes = res
+      console.log(this.allRecipes());
+      const dummyCuisineArray = res.map((item:any)=>item.cuisine)
+      dummyCuisineArray.forEach((item:any)=>{
+        !this.cuisineArray().includes(item) && this.cuisineArray().push(item)
+      })
+      // console.log(this.cuisineArray());    
+      
+      const dummyMealArray = res.map((item:any)=>item.mealType).flat(1)
+      dummyMealArray.forEach((item:any)=>{
+        !this.mealArray().includes(item) && this.mealArray().push(item)
+      })
+      console.log(this.mealArray());
+    })
+  }
+
+  filterRecipe(key:string,value:string){
+    this.allRecipes.set(this.dummyAllRecipes.filter((item:any)=>item[key]==value))
+  }
+
+  viewRecipe(recipeid:string){
+    if(sessionStorage.getItem("token")){
+      this.router.navigateByUrl(`recipes/${recipeid}`)
+    }else{
+      alert("Please Login to Access More......")
+      this.router.navigateByUrl('/login')
+    }
+  }
+}

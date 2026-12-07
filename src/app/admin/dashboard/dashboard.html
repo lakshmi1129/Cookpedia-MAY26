@@ -1,0 +1,89 @@
+<div  class="container-fluid">
+    <div class="row">
+       @if (sideBarOpen) {
+         <div class="col-lg-2">
+            <app-admin-sidebar></app-admin-sidebar>
+        </div>
+       }
+        <div class="col">
+            <!-- header -->
+            <div class="row">
+                <div class="d-flex bg-primary justify-content-between align-items-center text-light p-3">
+                    <h3><button (click)="toggle()" class="btn"><i class="fa-solid fa-bars text-light fs-3"></i></button>WELCOME ADMIN</h3>
+                    <!-- dropdown -->
+                     <div class="dropdown">
+                        <button class="btn dropdown-toggle text-light" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><button (click)="logout()" class=" btn"><i class="fa-solid fa-power-off"></i></button>LOGOUT</li>
+                        </ul>
+                     </div>
+                </div>
+            </div>
+            <!-- cards -->
+             <div class="row my-5">
+                <!-- userCard -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(196, 129, 47);" class="d-flex p-2 rounded text-light align-items-center justify-content-center">
+                        <i class="fa-solid fa-users fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Users</h4>
+                            <h5>{{ (userCount |async)?.length}}</h5>
+                        </div>
+                    </div>
+                 </div>
+
+                 <!-- Recipe Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(76, 41, 218);" class="d-flex p-2 rounded text-light align-items-center justify-content-center">
+                        <i class="fa-solid fa-bowl-food fs-2"></i>
+                        <div class="ms-5">
+                            <h4>Recipes</h4>
+                            <h5>{{ (recipeCount |async)?.length}}</h5>
+                        </div>
+                    </div>
+                 </div>
+
+                  <!-- Downloads Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(237, 30, 137);" class="d-flex p-2 rounded text-light align-items-center justify-content-center">
+                        <i class="fa-solid fa-download fs-2"></i>
+                        <div class="ms-4">
+                            <h4>Downloads</h4>
+                            <h5>{{ (downloadCount |async)?.length}}</h5>
+                        </div>
+                    </div>
+                 </div>
+
+                  <!-- Feedbacks Card -->
+                 <div class="col-lg-3">
+                    <div style="background-color: rgb(38, 209, 72);" class="d-flex p-2 rounded text-light align-items-center justify-content-center">
+                        <i class="fa-solid fa-comment fs-2"></i>
+                        <div class="ms-4">
+                            <h4>Feedbacks</h4>
+                            <h5>{{ (feedbackCount |async)?.length}}</h5>
+                        </div>
+                    </div>
+                 </div>
+                 
+             </div>
+             <!-- chart & Calender -->
+             <div class="row mb-5">
+                <div class="col-lg-8">
+                    <!-- chart -->
+                     <canvas baseChart [data]="barChartData" [options]="barChartOptions" [type]="'bar'"> </canvas>
+                </div>
+                <div class="col-lg-4">
+                    <!-- calender -->
+                     <mat-card class="demo-inline-calendar-card">
+                        <mat-calendar [(selected)]="selected"></mat-calendar>
+                     </mat-card>
+                </div>
+             </div>
+
+
+        </div>
+    </div>
+
+</div>

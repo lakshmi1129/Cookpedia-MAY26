@@ -1,0 +1,35 @@
+<app-header></app-header>
+<div class="container">
+    <div style="height: 200px;" class="row bg-info"></div>
+    <!-- image -->
+     <div style="height: 220px; width: 220px; border-radius: 50%; margin-top: -100px;" class="p-2 border">
+        <img width="200px" height="200px" style="border-radius: 50%;" [src]="imageURL()" alt="profile">
+     </div>
+     <!-- upload image option -->
+      <label for="uploading">
+        <input (change)="handleUploadImage($event)" id="uploading" hidden type="file" >
+        <span style="margin-left: 150px; margin-top: -30px;" class="btn btn-primary"> <i class="fa-solid fa-upload"></i></span>
+      </label>
+      <h2 class="d-flex align-items-center my-5">{{username}} <i class="fa-solid fa-check-circle text-primary"></i></h2>
+
+      <p style="text-align: justify;">Cookpedia is a recipe management application that helps users explore, discover, and prepare a variety of delicious dishes. Users can browse different recipes, view detailed cooking instructions, ingredients, preparation time, and food images. The application allows users to search for recipes based on their preferences and categories, save their favourite recipes, and share their cooking ideas. It provides a user-friendly interface that makes discovering and managing recipes simple, enjoyable, and convenient.</p>
+
+      <h3>Recipe Downloaded List</h3>
+      <div class="row">
+       @if ((userDownloadList| async).length>0) {
+        @for (item of userDownloadList | async; track $index) {
+             <div class="col-lg-2">
+                <div routerLink="/recipes/{{item.recipeId}}" class="p-3">
+                    <img [src]="item.image" alt="recipe" class="card-img-top img-fluid">
+                    <div class="card-body">
+                        <h5 class="card-title">{{item.name}}</h5>
+                    </div>
+                </div>
+            </div>
+        }
+       }@else{
+        <p class="fw-bolder text-danger">Your Download list is empty!!</p>
+       }
+      </div>
+</div>
+<app-footer></app-footer>

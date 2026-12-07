@@ -1,0 +1,49 @@
+<div class="container">
+    <div  class="row align-items-center" style="height: 100vh; background-image: url('https://c8.alamy.com/comp/2JDWXK5/food-cooking-background-on-white-table-2JDWXK5.jpg');" >
+        <div class="col-lg-1"></div>
+        <div class="col-lg-4">
+            <h1>Create new Account</h1>
+            <h5>What you will get?</h5>
+            <ul>
+                <li>Different Recipes</li>
+                <li>Easy way to Make Recipe</li>
+                <li>Save your Favorite Recipes</li>
+                <li>Download your Recipes</li>
+            </ul>
+        </div>
+        <div class="col-lg-5">
+            <form [formGroup]="registerForm" (ngSubmit)="submitRegister()" style="background-color: rgba(0, 0, 0, 0.6);" class="border rounded shadow p-5">
+                <div class="text-center mb-3 text-light ">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Cookpedia</h3>
+                </div>
+                <div class="text-center mb-3 text-light">
+                    <input type="text" name="username" formControlName="username" placeholder="Username" class="form-control">
+                </div>
+                @if(registerForm.get("username")?.errors && registerForm.get("username")?.touched){
+                    <div class="text-danger mb-3">*Invalid Username</div>
+                }
+
+                <div class="text-center mb-3 text-light">
+                    <input type="email" name="email" formControlName="email" placeholder="Email" class="form-control">
+                </div>
+                @if(registerForm.get("email")?.errors && registerForm.get("email")?.touched){
+                    <div class="text-danger mb-3">*Invalid Email</div>
+                }
+
+                <div class="text-center mb-3 text-light">
+                    <input type="password" name="password" formControlName="password" placeholder="Password" class="form-control">
+                </div>
+                @if(registerForm.get("password")?.errors && registerForm.get("password")?.touched){
+                    <div class="text-danger mb-3">*Invalid Password</div>
+                }
+
+                <div class=" mb-3 grid text-center">
+                    <button type="submit" class="btn btn-success">Register</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,74 @@
+<app-header></app-header>
+<div class="container">
+    <!-- Hero -->
+     <div class="bg-info p-5 row align-items-center text-light">
+        <div class="col-lg-2"></div>
+        <div class="col-lg-4">
+            <h1>The Easiest Way To Make Your Favorite Meal </h1>
+            <p>Discover 100+ recipes in your hand with the best recipe. Help you to find the easiest way to cook.</p>
+            <a class="btn btn-info border border-info rounded text-light" routerLink="/recipes"> Explore Our Recipes</a>
+        </div>
+        <div class="col-lg-1"></div>
+        <div class="col-lg-5">
+            <img class="w-75 landingImg" src="https://freepngimg.com/save/139184-food-plate-healthy-free-photo/792x798" alt="recipe">
+        </div>
+     </div>
+    <!-- Popular recipe -->
+     <section class="p-5 my-5">
+        <h1>Popular Recipe of the week</h1>
+        <div class="d-flex justify-content-between align-items-center">
+            <p>Our Most Popular Recipes of the week</p>
+            <a routerLink="/recipes">View All</a>
+        </div>
+        <div class="row my-3">
+            <!-- each recipe card: 6 duplicates -->
+            @for (recipe of allRecipes | async |slice:0:6; track $index) {
+                 <div class="col-lg-4 ">
+                    <div class="p-3 border border-info rounded my-2" style="height: 300px; width: 300px;">
+                        <img height="220px" class="card-img-top " [src]="recipe.image" alt="recipe">
+                        <div class="card-body">
+                            <h5 class="card-title">{{recipe.name}}</h5>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+            
+     </section>
+    <!-- banner -->
+     <section style="height: 400px; background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3-f0lahDO1ks12xBt3vBzzIwG0JrnkEquwqrePLEoLaZwLHJHcrNWFN0&s=10');background-size: cover;" class="my-5 row align-items-center">
+        <div class="col-lg-6"></div>
+        <div class="col-lg-6">
+            <div class="bg-light rounded p-5 w-75">
+                <h3>50+ Recipes That Very Quick And Fast</h3>
+                <p class="text-secondary">Find the perfect food ideas to start your day with the quick and easiest way.</p>
+            </div>
+        </div>
+     </section>
+    <!-- download App -->
+     <section class="my-5 p-5 bg-info rounded row align-items-center text-light">
+        <div class="col-lg-6">
+            <img height="350px" src="https://toppng.com/uploads/thumbnail/android-app-on-google-play-11568829115kt4gig8l67.png" alt="apps">
+        </div>
+        <div class="col-lg-6">
+            <h1>Download App</h1>
+            <h5>Download the App from App Store or <br> Google Play for a better experience</h5>
+            <img width="150px" src="https://freepngimg.com/download/android/67006-app-play-google-android-store-free-clipart-hd.png" alt="android">
+            <img width="150px" src="https://benic360.com/wp-content/uploads/2020/06/apple-store-icon-png-8.png" alt="apple">
+        </div>
+     </section>
+    <!-- testimony -->
+     <section class="my-5 text-center">
+        <h1>Client Testimonials</h1>
+        <div class="d-flex my-5 scroll-text">
+            <!-- duplicate feedback -->
+             @for (item of allApprovedFeedbacks |async; track $index) {
+                <div class="rounded shadow p-3 border me-2 w-25 text-wrap">
+                    <h5>{{item.name}}</h5>
+                    <p>{{item.message}}</p>
+                </div>
+             }
+        </div>
+     </section>
+</div>
+<app-footer></app-footer>

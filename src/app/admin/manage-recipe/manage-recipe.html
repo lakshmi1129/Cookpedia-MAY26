@@ -1,0 +1,94 @@
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-lg-2">
+            <app-admin-sidebar></app-admin-sidebar>
+        </div>
+        <div class="col-lg">
+            @if (recipeId) {
+                <h1 class="text-center">Edit Recipe Details</h1>
+            }@else {
+                <h1 class="text-center">Add Recipe Details</h1>
+            }
+            <!-- {{recipeDetails()|json}} -->
+            <div class="border p-5 rounded my-5">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().name" type="text" placeholder="Recipe Name" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().cuisine" type="text" placeholder="Recipe Cuisine" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().image" type="text" placeholder="Recipe Image URL" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().prepTimeMinutes" type="text" placeholder="Recipe Prepration Time in Minutes" class="form-control">
+                        </div>
+                        <div class="mb-2">
+                            <div class="d-flex mb-2">
+                                <textarea #instructionInput [(ngModel)]="recipeDetails().instructions"  placeholder="Add Instructions" class="form-control"></textarea>
+                                <button (click)="addInstructions(instructionInput)" class="btn fw-bolder">+</button>
+                            </div>
+                            <!-- list ingredients -->
+                            @for (item of instructionArray; track $index) {
+                                 <div class="d-flex mb-1">
+                                    <input [value]="item" readonly type="text" placeholder="Instructions" class="form-control">
+                                    <button (click)="removeInstructions(item)" class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().servings" type="text" placeholder="Servings(eg:4)" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().caloriesPerServing" type="text" placeholder="Calorie Per Servings(eg:350)" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().cookTimeMinutes" type="text" placeholder="Recipe Cook Time in Minutes" class="form-control">
+                        </div>
+                         <div class="mb-2">
+                            <input [(ngModel)]="recipeDetails().difficulty" type="text" placeholder="Mode of Cooking(eg:Hard/Medium/Easy)" class="form-control">
+                        </div>
+                        <div class="mb-2">
+                            <!-- add ingredient -->
+                            <div class="d-flex mb-2">
+                                <textarea #ingredientsInput [(ngModel)]="recipeDetails().ingredients" placeholder="Add Ingredients" class="form-control"></textarea>
+                                <button (click)="addIngredient(ingredientsInput)" class="btn fw-bolder">+</button>
+                            </div>
+                            <!-- list ingredients -->
+                             @for (item of ingredientArray; track $index) {
+                                <div class="d-flex mb-1">
+                                    <input [value]="item" readonly  type="text" placeholder="Ingredient" class="form-control">
+                                    <button (click)="removeIngredients(item)" class="btn ms-1"><i class="fa-solid fa-trash text-danger"></i></button>
+                                </div>
+                             }
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex my-2">
+                    <textarea #mealInput [(ngModel)]="recipeDetails().mealType" placeholder="Add Meal Type(eg: Breakfast,Lunch,Dinner etc....)" class="form-control"></textarea>
+                    <button (click)="addMeal(mealInput)" class="btn fw-bolder fs-1 ms-1">+</button>
+                </div>
+                <!-- list meal -->
+                             <div class="d-flex flex-wrap">
+                               @for (item of mealArray; track $index) {
+                                 <span class="border rounded ps-2 me-1">
+                                        {{item}}
+                                    <button (click)="removeMeal(item)" class="btn fw-bolder"><i class="fa-solid fa-x text-danger"></i></button>
+                                </span>
+                               }
+                             </div>
+                <div class="text-center mt-3">
+                   @if (recipeId) {
+                     <button (click)="editRecipe()" class="btn btn-warning text-light">Update RECIPE</button>
+                   }@else {
+                     <button (click)="addRecipe()" class="btn btn-primary">ADD RECIPE</button>
+                   }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
